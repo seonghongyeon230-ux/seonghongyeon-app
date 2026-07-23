@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-Travel | 韩国旅游深度指南与旅人社区</title>
+  <meta name="description" content="探索韩国美食地图、实用旅游攻略、实时天气指南，精选首尔、釜山、济州岛推荐饭店与住宿。加入小红书风格的旅人社区，分享和发布您的韩国精彩足迹。">
+  
+  <!-- 引入 Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  
+  <!-- 引入核心样式表 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= 顶部导航栏 ================= -->
+  <header class="app-header">
+    <div class="container header-container">
+      <a href="#home" class="logo-link">
+        <div class="logo-badge">K-TRAVEL</div>
+        <div class="logo-sub">JOURNEY</div>
+      </a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#home" class="nav-link active" data-i18n="navHome">首页</a></li>
+          <li><a href="#map" class="nav-link" data-i18n="navMap">美食地图</a></li>
+          <li><a href="#guide" class="nav-link" data-i18n="navGuide">旅游攻略</a></li>
+          <li><a href="#weather" class="nav-link" data-i18n="navWeather">天气助手</a></li>
+          <li><a href="#restaurants" class="nav-link" data-i18n="navRestaurants">推荐饭店</a></li>
+          <li><a href="#accommodations" class="nav-link" data-i18n="navAccommodations">推荐住宿</a></li>
+          <li><a href="#community" class="nav-link" data-i18n="navCommunity">旅人社区</a></li>
+        </ul>
+      </nav>
+      <!-- 语言选择下拉菜单 -->
+      <div class="lang-switcher">
+        <select id="lang-select" class="lang-select-dropdown">
+          <option value="zh">🇨🇳 中文</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="ko">🇰🇷 한국어</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 主内容区域 ================= -->
+  <main>
+    
+    <!-- 1. 首页 (Home Section) -->
+    <section id="home" class="app-section active">
+      <div class="container hero-wrapper">
+        <div class="hero-text">
+          <h1 class="animate-fade-in" style="animation-delay: 0.1s" data-i18n="heroTitle">
+            开启您的<br>韩国灵感之旅
+          </h1>
+          <p class="lead animate-fade-in" style="animation-delay: 0.2s" data-i18n="heroDesc">
+            这是一份为您量身定制的韩国深度出行手册。从繁华的首尔都市，到闲适的济州海岛，我们为您搜罗最地道的美食风味、最实用的交通路线、最舒适的特色住宿，以及最具活力的社区分享。
+          </p>
+          <div class="hero-cta animate-fade-in" style="animation-delay: 0.3s">
+            <button id="hero-explore-btn" class="btn-primary" data-i18n="btnExplore">开始探索地图</button>
+            <a href="#community" class="btn-secondary" data-i18n="btnCommunity">浏览旅人社区</a>
+          </div>
+        </div>
+        <div class="hero-media animate-fade-in" style="animation-delay: 0.3s">
+          <!-- 实时汇率换算小组件 -->
+          <div class="currency-widget">
+            <h3 data-i18n="exchangeTitle">💱 韩元汇率助手</h3>
+            <p class="currency-desc" data-i18n="exchangeDesc">模拟实时汇率折算 (1 人民币 ≈ 186.5 韩元)</p>
+            <div class="converter-inputs">
+              <div class="input-group">
+                <input type="number" id="exc-cny" placeholder="人民币 (CNY)" min="0">
+                <span class="currency-label">CNY ¥</span>
+              </div>
+              <div class="input-group">
+                <input type="number" id="exc-krw" placeholder="韩元 (KRW)" min="0">
+                <span class="currency-label">KRW ₩</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 美食地图 (Food Map Section) -->
+    <section id="map" class="app-section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="mapTitle">韩国美食互动地图</h2>
+        <p class="section-subtitle" data-i18n="mapSubtitle">点击地图上的高亮区域，探索不同地域独具风味的代表性特色美食与街头味道。</p>
+        
+        <div class="map-layout">
+          <!-- 左侧交互式地图 -->
+          <div class="map-container">
+            <svg viewBox="0 0 320 420" class="korea-svg">
+              <!-- 首尔 (Gyeonggi) -->
+              <g class="map-region-group" data-region="seoul">
+                <path class="map-region-path" d="M 90 70 L 140 70 L 150 120 L 95 130 Z" />
+                <circle class="map-pin" cx="115" cy="95" r="5" />
+                <text class="map-label" x="115" y="85" text-anchor="middle" data-i18n="seoulLegend">首尔</text>
+              </g>
+              
+              <!-- 江陵 (Gangwon) -->
+              <g class="map-region-group" data-region="gangneung">
+                <path class="map-region-path" d="M 140 70 L 210 50 L 220 140 L 150 120 Z" />
+                <circle class="map-pin" cx="180" cy="85" r="5" />
+                <text class="map-label" x="180" y="75" text-anchor="middle" data-i18n="gangneungLegend">江陵</text>
+              </g>
+              
+              <!-- 全州 (Jeolla) -->
+              <g class="map-region-group" data-region="jeonju">
+                <path class="map-region-path" d="M 75 190 L 140 200 L 130 280 L 65 260 Z" />
+                <circle class="map-pin" cx="105" cy="235" r="5" />
+                <text class="map-label" x="105" y="225" text-anchor="middle" data-i18n="jeonjuLegend">全州</text>
+              </g>
+              
+              <!-- 釜山 (Gyeongsang) -->
+              <g class="map-region-group" data-region="busan">
+                <path class="map-region-path" d="M 140 200 L 230 210 L 210 300 L 130 280 Z" />
+                <circle class="map-pin" cx="180" cy="250" r="5" />
+                <text class="map-label" x="180" y="240" text-anchor="middle" data-i18n="busanLegend">釜山</text>
+              </g>
+              
+              <!-- 济州岛 (Jeju) -->
+              <g class="map-region-group" data-region="jeju">
+                <path class="map-region-path" d="M 90 350 C 90 335, 150 335, 150 360 C 150 375, 90 375, 90 350 Z" />
+                <circle class="map-pin" cx="120" cy="355" r="5" />
+                <text class="map-label" x="120" y="345" text-anchor="middle" data-i18n="jejuLegend">济州岛</text>
+              </g>
+            </svg>
+          </div>
+          
+          <!-- 右侧美食面板 -->
+          <div class="region-info-panel" id="region-detail-panel">
+            <div class="region-header">
+              <h2 id="region-info-title">-</h2>
+              <span id="region-info-english" class="region-english">-</span>
+              <p id="region-info-desc" class="region-intro">-</p>
+            </div>
+            <div class="food-section">
+              <h3 class="food-headline" data-i18n="panelHeadline">🍜 代表性特色风味</h3>
+              <div class="food-grid" id="region-food-grid">
+                <!-- 由 JS 动态填充 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 旅游攻略 (Travel Guide Section) -->
+    <section id="guide" class="app-section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="guideTitle">精选经典旅游路线</h2>
+        <p class="section-subtitle" data-i18n="guideSubtitle">从三天两晚的经典探索到自由度极高的自然之旅，我们为您拆解每日的最优打卡时序。</p>
+        
+        <div class="guide-layout">
+          <!-- 左侧：路线和天数时间轴 -->
+          <div class="itinerary-content card">
+            <div class="itinerary-selector-row">
+              <select id="itinerary-select" class="itinerary-select-dropdown">
+                <!-- 动态填充选项 -->
+              </select>
+              <div class="day-tabs" id="itinerary-day-tabs">
+                <!-- 动态填充 Day 选项 -->
+              </div>
+            </div>
+            
+            <div class="itinerary-timeline-container" id="itinerary-timeline">
+              <!-- 动态填充时间轴 -->
+            </div>
+          </div>
+          
+          <!-- 右侧：可交互的行李清单 (LocalStorage 状态) -->
+          <div class="packing-card card">
+            <h4>
+              <span data-i18n="packingTitle">🎒 出行行李清单</span>
+            </h4>
+            <div class="packing-checklist-items" id="packing-checklist-items">
+              <!-- 动态渲染分类清单 -->
+            </div>
+            
+            <!-- 自定义行李快速添加 -->
+            <form id="add-packing-item-form" class="add-packing-form">
+              <input type="text" id="new-packing-item-name" placeholder="想带点别的什么？" required data-i18n-attr="placeholder:packingPlaceholder">
+              <select id="new-packing-item-category">
+                <option value="custom" data-i18n="custom">💼 自定义行李</option>
+                <option value="documents" data-i18n="documents">📁 证件签证</option>
+                <option value="electronics" data-i18n="electronics">🔌 数码电器</option>
+                <option value="finance" data-i18n="finance">💳 钱财卡券</option>
+              </select>
+              <button type="submit">+</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 天气助手 (Weather Section) -->
+    <section id="weather" class="app-section">
+      <div class="container weather-layout">
+        <div>
+          <h2 class="section-title" data-i18n="weatherTitle">韩国主要城市天气与穿衣指南</h2>
+          <p class="section-subtitle" data-i18n="weatherSubtitle">实时查看主要目的地气温，并利用我们的月度温差曲线来合理准备您的出行穿戴。</p>
+        </div>
+
+        <!-- 三城市天气面板 -->
+        <div class="weather-cities-grid" id="weather-cities-container">
+          <!-- 由 JS 动态填充，以支持多语言 -->
+        </div>
+
+        <!-- 气温曲线图表 -->
+        <div class="card chart-card">
+          <div class="chart-card-header">
+            <h4 data-i18n="chartTitle">📈 12个月均温变化走势</h4>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-color" style="background:#0047A0"></span><span data-i18n="seoulLegend">首尔</span></span>
+              <span class="legend-item"><span class="legend-color" style="background:#CD2E3A"></span><span data-i18n="busanLegend">釜山</span></span>
+              <span class="legend-item"><span class="legend-color" style="background:#2E7D32"></span><span data-i18n="jejuLegend">济州</span></span>
+            </div>
+          </div>
+          <div class="chart-svg-container">
+            <svg id="weather-trend-svg"></svg>
+          </div>
+        </div>
+
+        <!-- 四季穿衣卡片 -->
+        <div>
+          <div class="season-tabs">
+            <div class="season-tab active" data-season="0" id="stab-spring">🌸 春季</div>
+            <div class="season-tab" data-season="1" id="stab-summer">☀️ 夏季</div>
+            <div class="season-tab" data-season="2" id="stab-autumn">🍁 秋季</div>
+            <div class="season-tab" data-season="3" id="stab-winter">❄️ 冬季</div>
+          </div>
+          <div class="card season-detail-card" id="season-detail-content">
+            <!-- 由 JS 动态填充内容 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 推荐饭店 (Restaurants Section) -->
+    <section id="restaurants" class="app-section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="diningTitle">人气推荐饭店</h2>
+        <p class="section-subtitle" data-i18n="diningSubtitle">严选韩国各地口碑爆棚的特色食府，涵盖上等韩牛烤肉、人参鸡汤及市井街头老字号。</p>
+
+        <!-- 筛选栏 -->
+        <div class="card filter-card">
+          <div class="filter-grid">
+            <div class="search-input-wrapper">
+              <input type="text" id="rest-search" placeholder="输入餐厅名、招牌菜进行搜索..." data-i18n-attr="placeholder:searchRestPlaceholder">
+            </div>
+            <div class="filter-select-wrapper">
+              <select id="rest-region-filter">
+                <option value="all" data-i18n="filterAllRegion">全部区域</option>
+              </select>
+            </div>
+            <div class="filter-select-wrapper">
+              <select id="rest-cat-filter">
+                <option value="all" data-i18n="filterAllCat">全部品类</option>
+                <option value="bbq" data-i18n="catBbq">🥩 烤肉/韩牛</option>
+                <option value="traditional" data-i18n="catTraditional">🍲 传统料理</option>
+                <option value="street" data-i18n="catStreet">🥞 街头市井</option>
+                <option value="cafe" data-i18n="catCafe">☕ 网红咖啡厅</option>
+              </select>
+            </div>
+            <div class="filter-select-wrapper">
+              <select id="rest-price-filter">
+                <option value="all" data-i18n="filterAllPrice">全部消费等级</option>
+                <option value="￥" data-i18n="priceLow">￥ (经济平民)</option>
+                <option value="￥￥" data-i18n="priceMid">￥￥ (中档精致)</option>
+                <option value="￥￥￥" data-i18n="priceHigh">￥￥￥ (高端宴请)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 餐厅网格 -->
+        <div class="items-grid" id="restaurants-grid">
+          <!-- 动态填充 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 推荐住宿 (Accommodations Section) -->
+    <section id="accommodations" class="app-section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="lodgingTitle">精选优质住宿</h2>
+        <p class="section-subtitle" data-i18n="lodgingSubtitle">从饱览城市天际线的奢华五星级酒店，到古雅传统的百年韩屋小院，寻找最合您心意的旅途驿站。</p>
+
+        <!-- 筛选栏 -->
+        <div class="card filter-card">
+          <div class="filter-grid">
+            <div class="search-input-wrapper">
+              <input type="text" id="hotel-search" placeholder="输入酒店名称或特色标签进行搜索..." data-i18n-attr="placeholder:searchHotelPlaceholder">
+            </div>
+            <div class="filter-select-wrapper">
+              <select id="hotel-region-filter">
+                <option value="all" data-i18n="filterAllRegion">全部区域</option>
+              </select>
+            </div>
+            <div class="filter-select-wrapper">
+              <select id="hotel-type-filter">
+                <option value="all" data-i18n="filterAllHotelType">全部住宿类型</option>
+                <option value="luxury" data-i18n="typeLuxury">🏙️ 轻奢五星</option>
+                <option value="hanok" data-i18n="typeHanok">🏯 传统韩屋</option>
+                <option value="budget" data-i18n="typeBudget">🎒 青年旅舍/民宿</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 住宿网格 -->
+        <div class="items-grid" id="accommodations-grid">
+          <!-- 动态填充 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 旅人社区 (Community Section) -->
+    <section id="community" class="app-section">
+      <div class="container">
+        <div class="community-header">
+          <h2 class="section-title" style="text-align: left; margin-bottom: 0;" data-i18n="commTitle">旅人分享社区</h2>
+          <!-- 唤醒发布抽屉的按钮 -->
+          <button class="btn-primary" onclick="document.getElementById('publish-drawer').parentElement.classList.add('active')" data-i18n="btnPublish">
+            ✍️ 发布我的笔记
+          </button>
+        </div>
+        <p class="section-subtitle" style="margin-left: 0; text-align: left;" data-i18n="commSubtitle">
+          浏览其他驴友在首尔、釜山和济州岛留下的精美瞬间与实用贴士。你也可以写下你的分享！
+        </p>
+
+        <!-- 标签过滤 -->
+        <div class="tag-filters" id="community-tag-filters">
+          <!-- 动态加载标签 -->
+        </div>
+
+        <!-- 瀑布流网格 -->
+        <div class="waterfall-grid" id="community-notes-grid">
+          <!-- 动态载入卡片 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 底部版权栏 ================= -->
+  <footer class="app-footer">
+    <div class="container">
+      <div class="footer-logo">K-TRAVEL GUIDE</div>
+      <p class="footer-text">© 2026 K-Travel Guide. All rights reserved. 韩国旅行版权所有。</p>
+    </div>
+  </footer>
+
+  <!-- ================= 详情弹窗 (Modal) ================= -->
+  <div class="modal-overlay" id="note-detail-modal">
+    <div class="modal-container">
+      <div class="modal-close" id="modal-close-btn">&times;</div>
+      <div class="modal-body-wrapper">
+        <!-- 弹窗左侧大图，右侧细节（JS填充） -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 发布笔记侧边栏 (Drawer) ================= -->
+  <div class="publish-drawer-overlay">
+    <div class="publish-drawer" id="publish-drawer">
+      <div class="drawer-header">
+        <h3 data-i18n="drawerTitle">✍️ 发布旅行笔记</h3>
+        <div class="drawer-close" onclick="this.closest('.publish-drawer-overlay').classList.remove('active')">&times;</div>
+      </div>
+      <div class="pub-form-wrapper">
+        <form id="publish-note-form">
+          <div class="pub-field">
+            <label for="note-pub-title" data-i18n="lblTitle">标题 (必填)</label>
+            <input type="text" id="note-pub-title" placeholder="给笔记起个吸引人的标题吧..." required data-i18n-attr="placeholder:phTitle">
+          </div>
+          <div class="pub-field">
+            <label for="note-pub-content" data-i18n="lblContent">正文内容 (必填)</label>
+            <textarea id="note-pub-content" placeholder="分享一下你在那里的体验、路线、或者消费避坑指南..." required data-i18n-attr="placeholder:phContent"></textarea>
+          </div>
+          <div class="pub-field">
+            <label for="note-pub-tags" data-i18n="lblTags">添加标签 (用空格或逗号隔开)</label>
+            <input type="text" id="note-pub-tags" placeholder="例如：首尔打卡 美食 避坑" data-i18n-attr="placeholder:phTags">
+          </div>
+          <div class="pub-field">
+            <label for="note-pub-author" data-i18n="lblNickname">您的昵称</label>
+            <input type="text" id="note-pub-author" placeholder="留个大名吧 (默认: 匿名小红薯)" data-i18n-attr="placeholder:phNickname">
+          </div>
+          <button type="submit" class="pub-btn" data-i18n="btnSubmitNote">确认发布</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JavaScript 加载 ================= -->
+  <script src="js/data.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/community.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
